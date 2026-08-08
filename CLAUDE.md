@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Supabase認証機能付きの不動産管理Webアプリ(React + Vite)。メールアドレス/パスワードでの会員登録・ログインを行い、ログイン後に物件一覧(ダミーデータ)を表示する。
+Supabase認証機能付きの不動産管理Webアプリ(React + Vite)。メールアドレス/パスワードでの会員登録・ログインを行い、ログイン後に自分が登録した物件の一覧・登録・編集・削除(CRUD)を行う。
 
 ## Commands
 
@@ -33,7 +33,14 @@ VITE_SUPABASE_ANON_KEY=
 - `src/components/ProtectedRoute.jsx` — 未ログイン時に`/login`へリダイレクトするラッパーコンポーネント。認証が必要なルートはこれで包む。
 - `src/App.jsx` — `react-router-dom`によるルーティング定義(`/login`, `/signup`, `/properties`)。`main.jsx`で`BrowserRouter`が最上位に配置されている。
 - `src/pages/` — 画面コンポーネント(`Login`, `SignUp`, `Properties`)。
-- `src/data/dummyProperties.js` — 物件一覧画面で使うダミーデータ。実データ連携時はここをSupabaseからのfetchに置き換える想定。
+- `src/lib/propertiesApi.js` — `properties`テーブルに対するCRUD関数(`fetchProperties`/`createProperty`/`updateProperty`/`deleteProperty`)。DBアクセスはここに集約する。
+- `src/components/PropertyForm.jsx` — 物件の新規登録・編集を兼用するフォーム(`initialProperty`の有無でモード切替)。
+- `src/components/PropertyCard.jsx` — 物件名・家賃・エリア・間取りの表示と、編集・削除ボタン。
+- `supabase/sql/` — Supabaseに適用するSQL(テーブル定義・RLSポリシー)。Supabase CLIのマイグレーション連携はしていないため、Supabaseダッシュボードの SQL Editor で手動実行する運用。スキーマを変更したら連番のファイルを追加すること。
+
+### properties テーブルとRLS
+
+`supabase/sql/001_create_properties_table.sql`で作成。列: `id`, `name`(物件名), `rent`(家賃・円), `area`(エリア名), `layout`(間取り), `user_id`(登録者、`auth.users`参照), `created_at`。RLSを有効化し、select/insert/update/deleteのすべてで`auth.uid() = user_id`を要求するポリシーを設定しているため、ユーザーは自分が登録した物件のみ操作できる。
 
 ## Git workflow
 

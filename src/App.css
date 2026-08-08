@@ -132,7 +132,105 @@
 }
 
 .property-card__area {
-  margin: 0;
+  margin: 0 0 4px;
   color: var(--text);
   font-size: 14px;
+}
+
+.property-card__layout {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.property-card__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.property-card__actions button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.property-card__actions .danger-button {
+  border-color: #e11d48;
+  color: #e11d48;
+}
+
+.properties-empty {
+  color: var(--text);
+}
+
+/* 物件の新規登録・編集フォーム */
+.property-form {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.property-form h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.property-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.property-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.property-form__field input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.property-form__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.property-form button[type='submit'] {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.property-form button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.property-form .secondary-button {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 16px;
+  cursor: pointer;
 }
