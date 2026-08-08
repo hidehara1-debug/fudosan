@@ -1,0 +1,138 @@
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.loading-text {
+  margin: auto;
+}
+
+/* ログイン・会員登録フォーム */
+.auth-page {
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.auth-form h1 {
+  text-align: center;
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.auth-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.auth-form__field input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.auth-form button[type='submit'] {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-form button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-form__error {
+  color: #e11d48;
+  font-size: 14px;
+}
+
+.auth-form__message {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.auth-form__switch {
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 物件一覧画面 */
+.properties-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.properties-header h1 {
+  font-size: 28px;
+  margin: 0;
+  text-align: left;
+}
+
+.properties-header__user {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.logout-button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.property-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.property-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+.property-card__name {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.property-card__rent {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.property-card__area {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
